@@ -485,7 +485,7 @@ footer .logo{color:var(--ivory)}
         <legend>Où te répondre ?</legend>
         <label class="f">Prénom et nom<input id="nom" autocomplete="name"></label>
         <label class="f">E-mail<input id="email" type="email" autocomplete="email"></label>
-        <label class="f">Téléphone (facultatif)<input id="tel" type="tel" autocomplete="tel"></label>
+        <label class="f">Téléphone<input id="tel" type="tel" autocomplete="tel" required></label>
         <label class="f">Un mot sur ton projet (facultatif)<textarea id="msg"></textarea></label>
         <input type="checkbox" id="hp" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
       </fieldset>
@@ -596,14 +596,14 @@ function check(){
   if(step===1&&!$("activite").value.trim())return"Dis-moi en un mot quelle est ton activité.";
   if(step===2&&!val("budget"))return"Choisis une réponse.";
   if(step===3&&!val("delai"))return"Choisis un délai.";
-  if(step===4){if(!$("nom").value.trim())return"Indique ton nom.";if(!/^\S+@\S+\.\S+$/.test($("email").value.trim()))return"Indique une adresse e-mail valide."}
+  if(step===4){if(!$("nom").value.trim())return"Indique ton nom.";if(!/^\S+@\S+\.\S+$/.test($("email").value.trim()))return"Indique une adresse e-mail valide.";if($("tel").value.replace(/\D/g,"").length<9)return"Indique ton numéro de téléphone."}
   return"";
 }
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 next.addEventListener("click",()=>{
   const m=check();if(m){err.textContent=m;return}
   if(step<fs.length-1){step++;show();return}
-  const rows=[["Projet",val("type")],["Activité",$("activite").value],["Logo",val("logo")||"Non précisé"],["Contenus",val("budget")],["Délai",val("delai")],["Nom",$("nom").value],["E-mail",$("email").value],["Téléphone",$("tel").value||"—"]];
+  const rows=[["Projet",val("type")],["Activité",$("activite").value],["Logo",val("logo")||"Non précisé"],["Contenus",val("budget")],["Délai",val("delai")],["Nom",$("nom").value],["E-mail",$("email").value],["Téléphone",$("tel").value]];
   rows.push(["Message",$("msg").value||"—"]);
   const finish=sent=>{
     $("recap").innerHTML=rows.map(r=>"<div><span>"+r[0]+"</span><b>"+esc(r[1])+"</b></div>").join("");
