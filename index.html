@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SIYA studio web</title>
+<meta name="claude:search" content="Site de présentation d'un studio de création de sites web : sites vitrines, boutiques e-commerce et applications à venir. Fond ivoire, sections noires aux bords arrondis, accent bleu électrique et grands titres en capitales très grasses, avec un collage de cartes flottantes en parallax. On y découvre la créatrice, une étude de cas e-commerce avec captures, les offres, la méthode, un comparatif, puis un formulaire de devis en plusieurs étapes. Ressemble à un site d'agence créative ou de freelance web designer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ivory:#faf7f0;--sand:#ece6d8;--ink:#121110;--ink2:#1d1b19;--blue:#2340ff;--blue2:#dfe4ff;--mute:#6b665e;--r:28px}
+:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--ivory);color:var(--ink);font:16.5px/1.6 "Inter",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Archivo","Arial Black",sans-serif;font-stretch:118%;font-weight:900;text-transform:uppercase;line-height:.95;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(34px,5.6vw,78px)}
+h3{font-size:clamp(20px,2vw,26px);font-weight:800;line-height:1.05}
+p{margin:0}
+.hl{color:var(--blue)}
+.wrap{max-width:1240px;margin-inline:auto}
+.band{position:relative;padding:clamp(70px,10vw,150px) max(5vw,18px)}
+.dark{background:var(--ink);color:var(--ivory)}
+.curve-top{border-radius:clamp(40px,7vw,110px) clamp(40px,7vw,110px) 0 0}
+.curve-bot{border-radius:0 0 clamp(40px,7vw,110px) clamp(40px,7vw,110px)}
+.curve-top.curve-bot{border-radius:clamp(40px,7vw,110px)}
+.kick{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:14.5px;margin-bottom:22px;color:var(--mute)}
+.dark .kick{color:#a9a399}
+.kick::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 5px color-mix(in srgb,var(--blue) 22%,transparent)}
+.lead{font-size:clamp(17px,1.5vw,20px);color:var(--mute);max-width:58ch}
+.dark .lead{color:#bdb7ad}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:54px;padding:0 28px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:600 16px/1 "Inter",sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap;transition:transform .25s,background .25s,color .25s,box-shadow .25s}
+.btn.blue{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 12px 30px -12px var(--blue)}
+.btn.blue:hover{box-shadow:0 18px 40px -12px var(--blue)}
+.dark .btn{border-color:var(--ivory);color:var(--ivory)}
+.dark .btn.blue{border-color:var(--blue);color:#fff}
+.btn:hover{transform:translateY(-2px)}
+.ar{transition:transform .25s}.btn:hover .ar{transform:translateX(4px)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.todo{display:inline-block;border:1.5px dashed currentColor;border-radius:8px;padding:0 8px;font-size:.82em;font-weight:600;opacity:.75;white-space:nowrap;text-transform:none;letter-spacing:0;font-family:"Inter",sans-serif}
+
+/* progress + nav */
+#bar{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--blue);z-index:80}
+nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);width:min(1180px,calc(100% - 28px));z-index:70;display:flex;align-items:center;gap:18px;padding:8px 8px 8px 22px;border-radius:999px;background:rgba(250,247,240,.84);backdrop-filter:blur(14px);border:1px solid rgba(18,17,16,.08);box-shadow:0 10px 30px -18px rgba(0,0,0,.35)}
+.logo{font:900 22px/1 "Archivo",sans-serif;font-stretch:120%;letter-spacing:-.03em;text-decoration:none;display:flex;align-items:center;gap:7px}
+.logo i{width:12px;height:12px;border-radius:50%;background:var(--blue);display:inline-block}
+nav ul{display:flex;gap:24px;list-style:none;margin:0 0 0 auto;padding:0;font-size:14.5px;font-weight:500}
+nav ul a{text-decoration:none;color:var(--mute)}nav ul a:hover{color:var(--ink)}
+nav .btn{min-height:44px;padding:0 20px;font-size:14.5px}
+@media(max-width:920px){nav ul{display:none}nav .btn{margin-left:auto}}
+
+/* hero */
+#hero{padding-top:clamp(130px,15vw,180px);padding-bottom:40px;text-align:center;overflow:hidden}
+h1{font-size:clamp(40px,7.4vw,116px);max-width:13ch;margin:0 auto}
+h1 .l{display:block;overflow:hidden;padding-bottom:.04em}
+h1 .l>span{display:inline-block;transform:translateY(105%);animation:up 1s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*110ms + .1s)}
+@keyframes up{to{transform:none}}
+.hsub{margin:26px auto 34px;max-width:54ch}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.scene{position:relative;max-width:1240px;margin:clamp(50px,7vw,90px) auto 0;height:clamp(260px,47vw,620px)}
+.mock{position:absolute;left:50%;top:0;width:min(78%,900px);transform:translateX(-50%);border-radius:18px;overflow:hidden;background:var(--ink);box-shadow:0 60px 120px -40px rgba(18,17,16,.55);z-index:2}
+.mock .chrome{display:flex;align-items:center;gap:7px;padding:11px 14px;background:#22201d}
+.mock .chrome b{width:11px;height:11px;border-radius:50%;background:#4a4640}
+.mock .chrome span{margin-left:12px;flex:1;max-width:320px;background:#33302c;color:#cfc8bc;border-radius:8px;padding:3px 12px;font-size:12.5px;text-align:left}
+.mock img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.fl{position:absolute;z-index:3;will-change:transform}
+.fl>*{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.ph{border-radius:20px;overflow:hidden;box-shadow:0 30px 60px -24px rgba(0,0,0,.5);border:5px solid #fff;background:#fff}
+.ph img{width:100%;height:100%;object-fit:cover}
+.f1{left:0;top:6%;width:clamp(100px,15vw,200px);aspect-ratio:3/4}.f1>*{transform:rotate(-8deg)}
+.f2{right:0;top:-2%;width:clamp(90px,13vw,180px);aspect-ratio:3/4}.f2>*{transform:rotate(7deg)}
+.f3{left:3%;bottom:4%}.f3>*{transform:rotate(-4deg)}
+.f4{right:2%;bottom:10%}.f4>*{transform:rotate(5deg)}
+.f5{left:17%;top:-7%}.f5>*{transform:rotate(3deg)}
+.chip{display:flex;align-items:center;gap:12px;background:#fff;color:var(--ink);border-radius:18px;padding:14px 18px;box-shadow:0 24px 50px -20px rgba(0,0,0,.45);text-align:left;font-size:14px;white-space:nowrap}
+.chip b{display:block;font-size:15px}
+.chip .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--blue);color:#fff;flex:none}
+.chip .ic svg{width:22px;height:22px}
+.chip.bl{background:var(--blue);color:#fff}.chip.bl .ic{background:#fff;color:var(--blue)}
+.cap{position:relative;z-index:4;margin-top:16px;font-size:14px;color:var(--mute)}
+@media(max-width:760px){.f5,.f4{display:none}.f3{bottom:-6%}.chip{padding:10px 12px;font-size:12.5px}.chip b{font-size:13.5px}.chip .ic{width:32px;height:32px}.mock{width:84%}}
+
+/* ticker */
+.tick{background:var(--blue);color:#fff;overflow:hidden;white-space:nowrap;padding:20px 0;font:900 clamp(20px,2.6vw,34px)/1 "Archivo",sans-serif;font-stretch:118%;text-transform:uppercase;margin-top:clamp(40px,6vw,70px)}
+.tick div{display:inline-flex;animation:mq 30s linear infinite}
+.tick span{padding-left:56px;display:inline-flex;align-items:center;gap:56px}
+.tick span::after{content:"";width:14px;height:14px;border-radius:50%;background:#fff}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(36px,6vw,90px);align-items:center}
+@media(max-width:880px){.about{grid-template-columns:1fr}}
+.collage{position:relative;aspect-ratio:1/1;max-width:560px;width:100%}
+.collage .me{position:absolute;inset:0 20% 12% 0;border-radius:26px;background:var(--blue);color:#fff;transform:rotate(-3deg);overflow:hidden;box-shadow:0 40px 80px -40px var(--blue)}
+.collage .mono{position:absolute;left:6%;bottom:-14%;font:900 clamp(260px,38vw,520px)/1 "Archivo",sans-serif;font-stretch:125%;color:rgba(255,255,255,.14)}
+.collage .mcap{position:absolute;left:28px;top:26px;font:900 clamp(26px,3vw,38px)/1 "Archivo",sans-serif;font-stretch:118%;text-transform:uppercase}
+.collage .mcap small{display:block;margin-top:10px;font:500 15px/1.3 "Inter",sans-serif;text-transform:none;opacity:.85}
+.collage .sm{position:absolute;right:0;bottom:0;width:44%;aspect-ratio:3/4;transform:rotate(5deg)}
+.about h2>span{display:block}
+.about p+p{margin-top:16px}
+.sig{margin-top:30px;display:flex;flex-wrap:wrap;gap:10px}
+.sig span{border:1.5px solid rgba(18,17,16,.18);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:500}
+
+/* case */
+.case-h{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:60px}
+@media(max-width:880px){.case-h{grid-template-columns:1fr}}
+.shots{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:760px){.shots{grid-template-columns:1fr}}
+.shot{margin:0;border-radius:18px;overflow:hidden;background:#22201d;box-shadow:0 50px 90px -40px rgba(0,0,0,.8)}
+.shot .chrome{display:flex;gap:7px;padding:10px 14px}
+.shot .chrome b{width:10px;height:10px;border-radius:50%;background:#4a4640}
+.shot img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.shot.b{margin-top:70px}
+@media(max-width:760px){.shot.b{margin-top:0}}
+.shot figcaption{padding:14px 16px;font-size:14px;color:#bdb7ad;background:#1a1816}
+.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin:60px 0 0;padding-bottom:8px;scrollbar-width:thin}
+.strip figure{margin:0;flex:0 0 clamp(170px,20vw,240px);scroll-snap-align:start;border-radius:18px;overflow:hidden;position:relative}
+.strip img{width:100%;aspect-ratio:3/4.4;object-fit:cover;transition:transform .6s}
+.strip figure:hover img{transform:scale(1.05)}
+.strip figcaption{position:absolute;left:10px;bottom:10px;background:rgba(18,17,16,.8);color:#f2ede3;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
+.feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin-top:40px;border-radius:24px;overflow:hidden}
+.feat div{background:var(--ink2);padding:28px 24px}
+.feat b{display:block;font:800 19px/1.1 "Archivo",sans-serif;font-stretch:112%;text-transform:uppercase;margin-bottom:10px}
+.feat p{font-size:15px;color:#bdb7ad}
+@media(max-width:960px){.feat{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.feat{grid-template-columns:1fr}}
+.case-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:46px}
+.case-cta p{font-size:14px;color:#8f897f}
+
+/* offres */
+.sec-h{text-align:center;max-width:820px;margin:0 auto 60px}
+.sec-h .lead{margin:20px auto 0}
+.offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+@media(max-width:980px){.offers{grid-template-columns:1fr;max-width:560px;margin-inline:auto}}
+.off{position:relative;display:flex;flex-direction:column;gap:18px;padding:34px 30px;border-radius:var(--r);background:#fff;border:1px solid rgba(18,17,16,.08);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.off:hover{transform:translateY(-8px);box-shadow:0 40px 70px -40px rgba(18,17,16,.5)}
+.off.star{background:var(--ink);color:var(--ivory);border-color:var(--ink)}
+.off.star::before{content:"Le plus complet";position:absolute;top:-14px;left:30px;background:var(--blue);color:#fff;font-size:13px;font-weight:600;border-radius:999px;padding:6px 14px}
+.off.soon{background:transparent;border:2px dashed #c5beb0}
+.off .who{font-size:14.5px;color:var(--mute)}.off.star .who{color:#a9a399}
+.off h3{font-size:clamp(26px,2.6vw,34px)}
+.off ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:15.5px}
+.off li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px}
+.off li::before{content:"";width:22px;height:22px;border-radius:50%;background:var(--blue2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M6.5 11.5l3 3 6-6.5' fill='none' stroke='%232340ff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E")}
+.off.star li::before{background-color:var(--blue);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M6.5 11.5l3 3 6-6.5' fill='none' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E")}
+.price{margin-top:auto;padding-top:20px;border-top:1px solid rgba(128,120,110,.25)}
+.price small{display:block;font-size:14px;color:var(--mute)}.off.star .price small{color:#a9a399}
+.price strong{font:900 clamp(34px,3.4vw,44px)/1.1 "Archivo",sans-serif;font-stretch:112%}
+.dl{display:inline-flex;align-items:center;gap:8px;margin-left:12px;vertical-align:middle;background:var(--blue2);color:var(--blue);border-radius:999px;padding:6px 12px;font-size:13.5px;font-weight:600}.off.star .dl{background:var(--blue);color:#fff}
+.fees{text-align:center;margin-top:22px;font-size:14.5px;color:var(--mute)}
+.soon-badge{align-self:flex-start;background:var(--ink);color:var(--ivory);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600}
+.plus{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:36px;font-size:14.5px}
+.plus span{background:var(--sand);border-radius:999px;padding:8px 16px;font-weight:500}
+
+/* inclus */
+.inc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+@media(max-width:960px){.inc{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.inc{gap:10px}.inc div{padding:20px 16px}.inc p{font-size:14px}}
+.inc div{background:var(--sand);border-radius:22px;padding:26px 22px;transition:background .3s,color .3s}
+.inc div:hover{background:var(--blue);color:#fff}
+.inc div:hover p{color:#e4e8ff}
+.inc svg{width:36px;height:36px;margin-bottom:18px}
+.inc b{display:block;font:800 18px/1.1 "Archivo",sans-serif;font-stretch:112%;text-transform:uppercase;margin-bottom:8px}
+.inc p{font-size:15px;color:var(--mute)}
+
+/* méthode */
+.steps{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,6vw,90px)}
+@media(max-width:880px){.steps{grid-template-columns:1fr}}
+.steps-l{position:sticky;top:120px;align-self:start}
+@media(max-width:880px){.steps-l{position:static}}
+.st{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;padding:30px 0;border-top:1px solid rgba(250,247,240,.14)}
+.st:last-child{border-bottom:1px solid rgba(250,247,240,.14)}
+.st .n{font:900 clamp(44px,5vw,70px)/0.9 "Archivo",sans-serif;font-stretch:120%;color:transparent;-webkit-text-stroke:1.5px #6b665e;transition:color .4s,-webkit-text-stroke-color .4s;min-width:1.1em}
+.st.on .n{color:var(--blue);-webkit-text-stroke-color:var(--blue)}
+.st h3{margin-bottom:10px}
+.st p{color:#bdb7ad;max-width:48ch}
+.st .t{display:inline-block;margin-top:12px;font-size:13.5px;color:#8f897f}
+
+/* comparatif */
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;max-width:1000px;margin:0 auto}
+@media(max-width:760px){.cmp{grid-template-columns:1fr}}
+.cmp>div{border-radius:var(--r);padding:34px 30px}
+.cmp .no{background:var(--sand)}
+.cmp .yes{background:var(--blue);color:#fff;box-shadow:0 40px 80px -40px var(--blue)}
+.cmp h3{margin-bottom:20px}
+.cmp ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.cmp li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px}
+.cmp .no li::before{content:"×";font:700 22px/1 sans-serif;color:#9a9385}
+.cmp .yes li::before{content:"";width:22px;height:22px;margin-top:1px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M6.5 11.5l3 3 6-6.5' fill='none' stroke='%232340ff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E")}
+
+/* devis */
+.devis{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(30px,5vw,80px);align-items:start}
+@media(max-width:900px){.devis{grid-template-columns:1fr}}
+.promise{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:14px}
+.promise li{display:flex;gap:12px;align-items:center;font-weight:500}
+.promise li::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--blue);flex:none}
+form{background:var(--ivory);color:var(--ink);border-radius:var(--r);padding:clamp(22px,3.4vw,40px);box-shadow:0 60px 100px -50px rgba(0,0,0,.8)}
+.prog{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-bottom:10px;color:var(--mute)}
+.track{height:6px;border-radius:6px;background:var(--sand);overflow:hidden;margin-bottom:28px}
+.track i{display:block;height:100%;width:20%;background:var(--blue);border-radius:6px;transition:width .5s cubic-bezier(.6,0,.2,1)}
+fieldset{border:0;margin:0;padding:0;display:none}
+fieldset.cur{display:block;animation:fin .45s}
+@keyframes fin{from{opacity:0;transform:translateX(24px)}}
+legend{font:900 clamp(24px,2.6vw,34px)/1 "Archivo",sans-serif;font-stretch:115%;text-transform:uppercase;margin-bottom:22px;padding:0}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:520px){.opts{grid-template-columns:1fr}}
+.opt{position:relative;display:block}
+.opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.opt span{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:66px;padding:14px 16px;border:2px solid #ddd6c7;border-radius:16px;font-weight:600;background:#fff;transition:border-color .2s,background .2s,color .2s}
+.opt small{font-weight:400;color:var(--mute);font-size:13.5px}
+.opt input:checked+span{border-color:var(--blue);background:var(--blue);color:#fff}
+.opt input:checked+span small{color:#dfe4ff}
+.opt input:focus-visible+span{outline:3px solid var(--blue);outline-offset:2px}
+.f{display:grid;gap:6px;font-weight:600;font-size:15px;margin-bottom:14px}
+.f input,.f textarea{font:16px "Inter",sans-serif;padding:14px 16px;border:2px solid #ddd6c7;border-radius:14px;background:#fff;color:var(--ink);min-height:52px}
+.f textarea{min-height:100px;resize:vertical}
+.f input:focus,.f textarea:focus{border-color:var(--blue);outline:none}
+.q{font-weight:600;font-size:15px;margin:6px 0 10px}
+.nav2{display:flex;gap:12px;margin-top:26px}
+#form .btn{color:var(--ink);border-color:var(--ink)}
+#form .btn.blue{margin-left:auto;color:#fff;border-color:var(--blue)}
+.err{color:#c4210f;font-weight:600;font-size:14px;min-height:20px;margin-top:12px}
+.recap{background:#fff;border-radius:16px;padding:18px;display:grid;gap:9px;font-size:15px;margin:18px 0}
+.recap div{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.recap span{color:var(--mute)}
+.done{text-align:center}
+.done .ok{width:76px;height:76px;border-radius:50%;background:var(--blue);display:grid;place-items:center;margin:0 auto 18px;animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(0)}}
+.done h3{font-size:30px}
+
+/* faq */
+.faq{max-width:900px;margin:0 auto}
+details{background:#fff;border-radius:20px;margin-bottom:12px;border:1px solid rgba(18,17,16,.07)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 24px;font-weight:600;font-size:clamp(17px,1.6vw,19px)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--sand);font:400 24px/1 sans-serif;transition:transform .3s,background .3s,color .3s}
+details[open] summary::after{transform:rotate(45deg);background:var(--blue);color:#fff}
+details p{padding:0 24px 24px;color:var(--mute);max-width:70ch}
+
+/* final */
+.final{text-align:center;overflow:hidden}
+.final h2{font-size:clamp(46px,10vw,160px);line-height:.9}
+.final .lead{margin:26px auto 40px}
+.final .btn{min-height:64px;padding:0 38px;font-size:17px;white-space:normal}
+footer{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:30px;text-align:left;margin-top:clamp(80px,10vw,140px);padding-top:44px;border-top:1px solid rgba(250,247,240,.14);font-size:15px}
+footer h4{margin:0 0 14px;font-size:14px;color:#8f897f;font-weight:500}
+footer a{display:block;text-decoration:none;padding:3px 0;color:#d9d3c8}footer a:hover{color:#fff}
+footer .logo{color:var(--ivory)}
+@media(max-width:800px){footer{grid-template-columns:1fr 1fr}}
+.legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:40px;font-size:13.5px;color:#8f897f;text-align:left}
+
+.sticky{position:fixed;left:14px;right:14px;bottom:14px;z-index:60;display:none}
+.sticky .btn{width:100%}
+@media(max-width:700px){.sticky.on{display:block}}
+.rv{transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.rv.pre{transform:translateY(60px)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}h1 .l>span{transform:none}.rv.pre{transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+
+<nav>
+  <a class="logo" href="#hero"><i></i>SIYA</a>
+  <ul>
+    <li><a href="#apropos">À propos</a></li>
+    <li><a href="#realisation">Réalisation</a></li>
+    <li><a href="#offres">Offres</a></li>
+    <li><a href="#methode">Méthode</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <a class="btn blue" href="#devis">Devis gratuit</a>
+</nav>
+
+<header id="hero" class="band">
+  <div class="kick">Studio de création de sites web</div>
+  <h1 aria-label="Le site qui fait vendre ta marque">
+    <span class="l"><span style="--i:0">Le site qui</span></span>
+    <span class="l"><span style="--i:1">fait vendre</span></span>
+    <span class="l"><span style="--i:2" class="hl">ta marque</span></span>
+  </h1>
+  <p class="lead hsub">Sites vitrines et boutiques en ligne dessinés sur mesure et livrés en quelques jours. Un design qui marque les esprits, pensé pour transformer tes visiteurs en clients.</p>
+  <div class="ctas">
+    <a class="btn blue mag" href="#devis">Démarrer mon projet <span class="ar">→</span></a>
+    <a class="btn mag" href="#realisation">Voir la réalisation</a>
+  </div>
+
+  <div class="scene" id="scene">
+    <div class="mock" data-d=".25">
+      <div class="chrome"><b></b><b></b><b></b><span>emqamis.fr</span></div>
+      <img src="img/em-accueil.webp" alt="Page d'accueil du site EMQAMIS : édition limitée de 100 pièces, Escale 004 Guangzhou" width="1280" height="800">
+    </div>
+    <div class="fl f1" data-d="1.1"><div class="ph" style="height:100%"><img src="img/p5.webp" alt="Jabador vert brodé, Escale Fès"></div></div>
+    <div class="fl f2" data-d=".9"><div class="ph" style="height:100%"><img src="img/p2.webp" alt="Qamis beige, Escale Guangzhou"></div></div>
+    <div class="fl f3" data-d="1.4"><div class="chip"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><span><b>Parfait sur mobile</b>Pensé d'abord pour le téléphone</span></div></div>
+    <div class="fl f4" data-d="1.2"><div class="chip bl"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 6h2l2.2 10h9.6L20 9H7.2"/><circle cx="10" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg></span><span><b>Boutique prête à vendre</b>Paiement, livraison, stock</span></div></div>
+    <div class="fl f5" data-d=".7"><div class="chip"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3l2.5 5.5L20 9.5l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-1z"/></svg></span><span><b>Livré en 3 à 5 jours</b>Dès 100 € en offre de lancement</span></div></div>
+  </div>
+  <p class="cap">Le site EMQAMIS, réalisé par le studio.</p>
+</header>
+
+<div class="tick" aria-hidden="true"><div><span>Site vitrine</span><span>E-commerce</span><span>Application bientôt</span><span>Design sur mesure</span><span>Animations</span><span>Référencement</span><span>Site vitrine</span><span>E-commerce</span><span>Application bientôt</span><span>Design sur mesure</span><span>Animations</span><span>Référencement</span></div></div>
+
+<section id="apropos" class="band">
+  <div class="wrap about">
+    <div class="collage rv">
+      <div class="me"><span class="mono">Y</span><span class="mcap">Yassine<br><small>Design et développement</small></span></div>
+      <div class="ph sm"><img src="img/p1.webp" alt="Qamis noir porté, Escale Guangzhou"></div>
+    </div>
+    <div class="rv">
+      <div class="kick">Qui suis-je</div>
+      <h2><span>Salut, moi</span><span>c'est <span class="hl">Yassine</span></span></h2>
+      <p class="lead" style="margin-top:26px">Je crée des sites qui ont une vraie personnalité. Pas des pages copiées-collées, mais des expériences qui racontent ton histoire et donnent envie d'acheter.</p>
+      <p class="lead">C'est moi qui ai conçu le site d'EMQAMIS, une marque lyonnaise qui fait voyager ses clients d'une ville à l'autre. Aujourd'hui, je mets ce savoir-faire au service de ta marque, et je t'accompagne à chaque étape, même si tu n'y connais rien.</p>
+      <div class="sig"><span>Un seul interlocuteur</span><span>Design et développement</span><span>Explications simples</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="realisation" class="band dark curve-top curve-bot">
+  <div class="wrap">
+    <div class="case-h rv">
+      <div>
+        <div class="kick">Étude de cas · E-commerce</div>
+        <h2>EMQAMIS,<br>mille terres,<br><span class="hl">un seul fil.</span></h2>
+      </div>
+      <p class="lead">Marque lyonnaise de qamis et de créations du monde musulman. Le défi : faire de chaque collection un voyage. Chaque gamme devient une « Escale » dans une ville, et le site entier parle le langage de l'aviation : embarquement, numéros de vol, carte du monde.</p>
+    </div>
+    <div class="shots">
+      <figure class="shot rv"><div class="chrome"><b></b><b></b><b></b></div><img src="img/em-accueil.webp" alt="Accueil EMQAMIS avec le compteur de l'édition limitée" loading="lazy" width="1280" height="800"><figcaption>L'accueil : un compteur façon tableau d'aéroport pour l'édition limitée de 100 pièces.</figcaption></figure>
+      <figure class="shot b rv"><div class="chrome"><b></b><b></b><b></b></div><img src="img/em-dubai.webp" alt="Section Escale Dubaï avec la carte du monde et le trajet depuis Lyon" loading="lazy" width="1280" height="800"><figcaption>Le voyage : au défilement, l'avion part de Lyon et rejoint chaque Escale sur la carte.</figcaption></figure>
+    </div>
+    <div class="feat rv">
+      <div><b>Un concept fort</b><p>Les collections deviennent des destinations, avec leur propre univers.</p></div>
+      <div><b>Des animations qui racontent</b><p>Carte du monde, trajets d'avion, compteur d'édition limitée.</p></div>
+      <div><b>Vendre partout</b><p>Prix en devise locale, nombreux pays d'Europe, paiements variés.</p></div>
+      <div><b>Faire revenir</b><p>Programme de récompenses et inscription à une destination secrète.</p></div>
+    </div>
+    <div class="case-cta rv">
+      <p>Captures du site en ligne, décembre 2026.</p>
+      <a class="btn mag" href="https://emqamis.fr" target="_blank" rel="noopener">Visiter emqamis.fr <span class="ar">↗</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="offres" class="band">
+  <div class="wrap">
+    <div class="sec-h rv">
+      <div class="kick">Les offres</div>
+      <h2>Choisis ton terrain de jeu</h2>
+      <p class="lead">Trois points de départ, puis tout est taillé sur mesure pour ta marque.</p>
+    </div>
+    <div class="offers">
+      <article class="off rv">
+        <div class="who">Pour présenter ton activité</div>
+        <h3>Site vitrine</h3>
+        <ul><li>Design unique à tes couleurs</li><li>Accueil, services, à propos, contact</li><li>Parfait sur mobile et ordinateur</li><li>Animations et effets soignés</li><li>Bases du référencement Google</li><li>Formulaire de contact</li></ul>
+        <div class="price"><small>Offre de lancement</small><strong>100 €</strong><span class="dl">Livré en 3 jours</span></div>
+        <a class="btn" href="#devis" data-pick="t-vitrine">Choisir le vitrine</a>
+      </article>
+      <article class="off star rv">
+        <div class="who">Pour vendre en ligne</div>
+        <h3>Site e‑commerce</h3>
+        <ul><li>Tout le site vitrine, en plus</li><li>Catalogue et fiches produits qui donnent envie</li><li>Paiement sécurisé : carte, PayPal, Apple Pay…</li><li>Gestion des commandes et du stock</li><li>Livraison et vente à l'international</li><li>Codes promo, newsletter, fidélité</li></ul>
+        <div class="price"><small>Offre de lancement</small><strong>199 €</strong><span class="dl">Livré en 5 jours</span></div>
+        <a class="btn blue" href="#devis" data-pick="t-ecommerce">Lancer ma boutique</a>
+      </article>
+      <article class="off soon rv">
+        <span class="soon-badge">Prochainement</span>
+        <div class="who">Pour aller plus loin</div>
+        <h3>Application</h3>
+        <ul><li>Application iPhone et Android</li><li>Application web pour tes clients</li><li>La même exigence de design</li></ul>
+        <div class="price"><small>Lancement</small><strong>Bientôt</strong></div>
+        <a class="btn" href="#devis" data-pick="t-app">Être prévenu en premier</a>
+      </article>
+    </div>
+    <p class="fees rv">Prix de lancement. L'hébergement et le nom de domaine restent à ta charge.</p>
+    <div class="plus rv"><span>Refonte de site</span><span>Logo et identité</span><span>Rédaction des textes</span><span>Maintenance</span></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-h rv">
+      <div class="kick">Inclus dans chaque projet</div>
+      <h2>Tout est compris, rien à gérer</h2>
+    </div>
+    <div class="inc">
+      <div class="rv"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 30l4-1 16-16-3-3L7 26z"/><path d="M21 8l3 3"/></svg><b>Design sur mesure</b><p>Une direction artistique créée pour toi, jamais un thème acheté.</p></div>
+      <div class="rv"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="11" y="4" width="14" height="28" rx="3"/><path d="M16 27h4"/></svg><b>Mobile d'abord</b><p>La plupart des visiteurs arrivent depuis leur téléphone.</p></div>
+      <div class="rv"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 25c5-8 9-12 13-6s8 2 13-6"/><path d="M25 7h6v6"/></svg><b>Animations</b><p>Parallax, apparitions, effets au survol : un site vivant.</p></div>
+      <div class="rv"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="16" cy="16" r="9"/><path d="M23 23l8 8"/></svg><b>Référencement</b><p>Les bases pour que Google comprenne et montre ton site.</p></div>
+      <div class="rv"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 4l11 5v8c0 7-5 12-11 15C12 29 7 24 7 17V9z"/><path d="M13 18l4 4 6-7"/></svg><b>Sécurité</b><p>Site sécurisé et paiements protégés.</p></div>
+      <div class="rv"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M8 6h20v18H16l-6 6v-6H8z"/></svg><b>Textes qui vendent</b><p>Des titres et des boutons pensés pour faire agir.</p></div>
+      <div class="rv"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="18" cy="18" r="13"/><path d="M18 10v8l5 4"/></svg><b>Rapide</b><p>Des pages légères qui s'affichent vite, même en 4G.</p></div>
+      <div class="rv"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 28V10l12-5 12 5v18"/><path d="M13 28v-9h10v9"/></svg><b>Prise en main</b><p>Je te montre comment modifier ton site toi-même.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="methode" class="band dark curve-top curve-bot">
+  <div class="wrap steps">
+    <div class="steps-l rv">
+      <div class="kick">La méthode</div>
+      <h2>De l'idée<br>au site<br><span class="hl">en ligne</span></h2>
+      <p class="lead" style="margin-top:24px">Tu n'as besoin de rien connaître à la technique. Je m'occupe de tout et je t'explique chaque étape avec des mots simples.</p>
+      <a class="btn blue mag" href="#devis" style="margin-top:32px">Je me lance <span class="ar">→</span></a>
+    </div>
+    <div id="steps">
+      <div class="st"><span class="n">1</span><div><h3>On fait connaissance</h3><p>Un appel pour comprendre ton activité, tes clients, tes envies et ton budget.</p><span class="t">Gratuit, sans engagement</span></div></div>
+      <div class="st"><span class="n">2</span><div><h3>Direction artistique</h3><p>Couleurs, typographies, ambiance : je crée l'univers visuel de ton site.</p><span class="t">Tu valides avant la suite</span></div></div>
+      <div class="st"><span class="n">3</span><div><h3>Maquette</h3><p>Tu vois ton site page par page avant qu'il soit construit, et tu demandes les changements.</p><span class="t">Tes retours sont intégrés</span></div></div>
+      <div class="st"><span class="n">4</span><div><h3>Création</h3><p>Le site prend vie : animations, contenus, paiement, tests sur tous les écrans.</p><span class="t">Tu suis l'avancement</span></div></div>
+      <div class="st"><span class="n">5</span><div><h3>Mise en ligne</h3><p>Ton site est en ligne, et je te montre comment le faire vivre au quotidien.</p><span class="t">Accompagnement après le lancement</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-h rv">
+      <div class="kick">La différence</div>
+      <h2>Un site fait pour toi</h2>
+    </div>
+    <div class="cmp">
+      <div class="no rv"><h3>Un modèle tout fait</h3><ul><li>Le même design que des milliers d'autres sites</li><li>Tu te débrouilles seul avec la technique</li><li>Des pages qui présentent, sans guider vers l'achat</li><li>Des effets génériques, ou pas d'effets du tout</li></ul></div>
+      <div class="yes rv"><h3>Un site SIYA</h3><ul><li>Un design unique, à l'image de ta marque</li><li>Une personne qui s'occupe de tout pour toi</li><li>Chaque page pensée pour te faire gagner des clients</li><li>Des animations sur mesure qui marquent les esprits</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="devis" class="band dark curve-top curve-bot">
+  <div class="wrap devis">
+    <div class="rv">
+      <div class="kick">Devis gratuit</div>
+      <h2>Parlons de<br><span class="hl">ton projet</span></h2>
+      <p class="lead" style="margin-top:24px">Cinq questions, deux minutes. Tu reçois ensuite une réponse claire, avec le prix et la date de livraison.</p>
+      <ul class="promise"><li>Gratuit et sans engagement</li><li>Aucune connaissance technique demandée</li><li>Un vrai échange avant de démarrer</li></ul>
+    </div>
+    <form id="form" novalidate>
+      <div class="prog" id="prog"><span id="plab">Étape 1 sur 5</span><span id="pname">Ton projet</span></div>
+      <div class="track" id="track"><i id="pbar"></i></div>
+
+      <fieldset class="cur" data-n="Ton projet">
+        <legend>Que veux-tu créer ?</legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="type" value="Site vitrine" id="t-vitrine"><span>Site vitrine<small>Présenter mon activité</small></span></label>
+          <label class="opt"><input type="radio" name="type" value="Site e-commerce" id="t-ecommerce"><span>Site e-commerce<small>Vendre en ligne</small></span></label>
+          <label class="opt"><input type="radio" name="type" value="Refonte" id="t-refonte"><span>Refaire mon site<small>J'en ai un, il ne me plaît plus</small></span></label>
+          <label class="opt"><input type="radio" name="type" value="Application (liste d'attente)" id="t-app"><span>Application<small>Être prévenu du lancement</small></span></label>
+        </div>
+      </fieldset>
+      <fieldset data-n="Ton activité">
+        <legend>Parle-moi de toi</legend>
+        <label class="f">Ton activité ou ta marque<input id="activite" placeholder="Ex. : marque de vêtements, restaurant, coach"></label>
+        <p class="q">As-tu déjà un logo et des couleurs ?</p>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="logo" value="Oui" id="l-oui"><span>Oui, c'est prêt</span></label>
+          <label class="opt"><input type="radio" name="logo" value="Non, à créer" id="l-non"><span>Non, à créer aussi</span></label>
+        </div>
+      </fieldset>
+      <fieldset data-n="Tes contenus">
+        <legend>Tes textes et photos sont prêts ?</legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="budget" value="Oui, tout est prêt" id="b1"><span>Oui, tout est prêt</span></label>
+          <label class="opt"><input type="radio" name="budget" value="En partie" id="b2"><span>En partie</span></label>
+          <label class="opt"><input type="radio" name="budget" value="Pas encore" id="b3"><span>Pas encore<small>On regarde ensemble</small></span></label>
+          <label class="opt"><input type="radio" name="budget" value="J'ai besoin d'aide pour les textes" id="b4"><span>Besoin d'aide<small>Pour écrire mes textes</small></span></label>
+        </div>
+      </fieldset>
+      <fieldset data-n="Ton délai">
+        <legend>Pour quand ?</legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="delai" value="Dès que possible" id="d1"><span>Dès que possible</span></label>
+          <label class="opt"><input type="radio" name="delai" value="Dans 1 à 3 mois" id="d2"><span>Dans 1 à 3 mois</span></label>
+          <label class="opt"><input type="radio" name="delai" value="Plus tard" id="d3"><span>Plus tard</span></label>
+          <label class="opt"><input type="radio" name="delai" value="Pas de date précise" id="d4"><span>Pas de date précise</span></label>
+        </div>
+      </fieldset>
+      <fieldset data-n="Tes coordonnées">
+        <legend>Où te répondre ?</legend>
+        <label class="f">Prénom et nom<input id="nom" autocomplete="name"></label>
+        <label class="f">E-mail<input id="email" type="email" autocomplete="email"></label>
+        <label class="f">Téléphone (facultatif)<input id="tel" type="tel" autocomplete="tel"></label>
+        <label class="f">Un mot sur ton projet (facultatif)<textarea id="msg"></textarea></label>
+        <input type="checkbox" id="hp" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+      </fieldset>
+
+      <div id="end" hidden>
+        <div class="done">
+          <div class="ok"><svg width="36" height="36" viewBox="0 0 36 36"><path d="M9 19l6 6 12-13" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg></div>
+          <h3>Demande prête !</h3>
+          <p id="endmsg" style="margin-top:10px;color:var(--mute)">Voici ton récapitulatif.</p>
+        </div>
+        <div class="recap" id="recap"></div>
+        <p id="endnote" style="font-size:14px;color:var(--mute)">Aperçu : l'envoi par e-mail fonctionnera sur le site en ligne.</p>
+      </div>
+
+      <p class="err" id="err" role="alert"></p>
+      <div class="nav2" id="nav2">
+        <button type="button" class="btn" id="prev" hidden>← Retour</button>
+        <button type="button" class="btn blue" id="next">Continuer <span class="ar">→</span></button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section id="faq" class="band">
+  <div class="wrap">
+    <div class="sec-h rv">
+      <div class="kick">FAQ</div>
+      <h2>Questions fréquentes</h2>
+    </div>
+    <div class="faq rv">
+      <details><summary>Je n'y connais rien, est-ce un problème ?</summary><p>Pas du tout. Tu me parles de ton activité, je m'occupe de toute la technique et je t'explique chaque étape simplement.</p></details>
+      <details><summary>Combien de temps faut-il pour créer mon site ?</summary><p>Un site vitrine est livré en 3 jours et une boutique e-commerce en 5 jours, une fois que j'ai tes textes et tes photos.</p></details>
+      <details><summary>Pourrai-je modifier mon site moi-même ?</summary><p>Oui. Je te montre comment changer tes textes, tes photos ou tes produits, sans toucher à une ligne de code.</p></details>
+      <details><summary>Mon site sera-t-il visible sur Google ?</summary><p>Chaque site est construit avec les bonnes bases du référencement : pages rapides, bien structurées et adaptées au mobile.</p></details>
+      <details><summary>Y a-t-il des frais en plus ?</summary><p>Seulement l'hébergement et le nom de domaine,, payés directement par toi auprès de l'hébergeur.</p></details>
+      <details><summary>Comment se passe le paiement ?</summary><p>Les modalités sont détaillées dans ton devis. <span class="todo">acompte et échéances à préciser</span></p></details>
+      <details><summary>Et l'offre application ?</summary><p>Elle arrive bientôt. Choisis « Application » dans le formulaire de devis pour être prévenu en premier.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band dark curve-top final">
+  <div class="wrap">
+    <h2 class="rv">Ta marque<br>mérite <span class="hl">mieux</span></h2>
+    <p class="lead">Un site qui te ressemble, qui marque les esprits et qui vend. On en parle ?</p>
+    <a class="btn blue mag" href="#devis">Demander mon devis gratuit <span class="ar">→</span></a>
+    <footer>
+      <div><a class="logo" href="#hero"><i></i>SIYA</a><p style="margin-top:14px;color:#8f897f;max-width:34ch">Studio de création de sites web sur mesure.</p></div>
+      <div><h4>Offres</h4><a href="#offres">Site vitrine</a><a href="#offres">Site e-commerce</a><a href="#offres">Application (bientôt)</a></div>
+      <div><h4>Contact</h4><p><span class="todo">e-mail</span></p><p style="margin-top:8px"><span class="todo">téléphone</span></p><p style="margin-top:8px"><span class="todo">ville</span></p></div>
+      <div><h4>Suivre</h4><p><span class="todo">Instagram</span></p><p style="margin-top:8px"><span class="todo">TikTok</span></p></div>
+    </footer>
+    <div class="legal"><span>© 2026 SIYA · Mentions légales · CGV</span><span class="todo">SIRET à compléter</span></div>
+  </div>
+</section>
+
+<div class="sticky" id="sticky"><a class="btn blue" href="#devis">Devis gratuit en 2 minutes →</a></div>
+
+<script>
+{
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const bar=document.getElementById("bar"),sticky=document.getElementById("sticky"),dv=document.getElementById("devis");
+const lays=[...document.querySelectorAll("#scene [data-d]")];
+const sts=[...document.querySelectorAll(".st")];
+let mx=0,my=0;
+function place(){
+  const y=Math.min(scrollY,1200);
+  lays.forEach(l=>{const d=+l.dataset.d;const base=l.classList.contains("mock")?"translateX(-50%) ":"";l.style.transform=base+"translate3d("+(mx*d*26)+"px,"+(my*d*20-y*d*.12)+"px,0)"});
+}
+function onScroll(){
+  const h=document.documentElement.scrollHeight-innerHeight;
+  bar.style.transform="scaleX("+(h>0?scrollY/h:0)+")";
+  const r=dv.getBoundingClientRect();
+  sticky.classList.toggle("on",scrollY>innerHeight*.7&&!(r.top<innerHeight&&r.bottom>0));
+  sts.forEach(s=>{const b=s.getBoundingClientRect();s.classList.toggle("on",b.top<innerHeight*.62)});
+  if(!reduce)place();
+}
+addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onScroll);onScroll();
+addEventListener("pointermove",e=>{if(e.pointerType!=="mouse"||reduce)return;mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;place()});
+
+if(!reduce){
+  document.querySelectorAll(".fl").forEach(f=>{const c=f.firstElementChild;f.addEventListener("pointerenter",()=>c.style.transform="rotate(0deg) scale(1.08)");f.addEventListener("pointerleave",()=>c.style.transform="")});
+  document.querySelectorAll(".mag").forEach(b=>{b.addEventListener("pointermove",e=>{const r=b.getBoundingClientRect();b.style.transform="translate("+((e.clientX-r.left-r.width/2)*.2)+"px,"+((e.clientY-r.top-r.height/2)*.3)+"px)"});b.addEventListener("pointerleave",()=>b.style.transform="")});
+  const rvs=[...document.querySelectorAll(".rv")];
+  rvs.forEach(r=>{if(r.getBoundingClientRect().top>innerHeight)r.classList.add("pre")});
+  const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.remove("pre");io.unobserve(en.target)}}),{threshold:.1});
+  rvs.forEach(r=>io.observe(r));
+}
+
+/* Clé Web3Forms : à coller ici (reçue par e-mail sur web3forms.com) */
+const FORM_KEY="";
+const fs=[...document.querySelectorAll("#form fieldset")];
+const prev=document.getElementById("prev"),next=document.getElementById("next"),err=document.getElementById("err");
+const $=id=>document.getElementById(id);
+let step=0;
+function show(){
+  fs.forEach((f,i)=>f.classList.toggle("cur",i===step));
+  $("plab").textContent="Étape "+(step+1)+" sur "+fs.length;
+  $("pname").textContent=fs[step].dataset.n;
+  $("pbar").style.width=((step+1)/fs.length*100)+"%";
+  prev.hidden=step===0;
+  next.innerHTML=step===fs.length-1?'Envoyer ma demande <span class="ar">→</span>':'Continuer <span class="ar">→</span>';
+  err.textContent="";
+}
+const val=n=>{const c=document.querySelector('input[name="'+n+'"]:checked');return c?c.value:""};
+function check(){
+  if(step===0&&!val("type"))return"Choisis un type de projet.";
+  if(step===1&&!$("activite").value.trim())return"Dis-moi en un mot quelle est ton activité.";
+  if(step===2&&!val("budget"))return"Choisis une réponse.";
+  if(step===3&&!val("delai"))return"Choisis un délai.";
+  if(step===4){if(!$("nom").value.trim())return"Indique ton nom.";if(!/^\S+@\S+\.\S+$/.test($("email").value.trim()))return"Indique une adresse e-mail valide."}
+  return"";
+}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+next.addEventListener("click",()=>{
+  const m=check();if(m){err.textContent=m;return}
+  if(step<fs.length-1){step++;show();return}
+  const rows=[["Projet",val("type")],["Activité",$("activite").value],["Logo",val("logo")||"Non précisé"],["Contenus",val("budget")],["Délai",val("delai")],["Nom",$("nom").value],["E-mail",$("email").value],["Téléphone",$("tel").value||"—"]];
+  rows.push(["Message",$("msg").value||"—"]);
+  const finish=sent=>{
+    $("recap").innerHTML=rows.map(r=>"<div><span>"+r[0]+"</span><b>"+esc(r[1])+"</b></div>").join("");
+    $("endmsg").textContent=sent?"Merci ! Ta demande est bien partie. Je te réponds très vite.":"Voici ton récapitulatif.";
+    $("endnote").hidden=sent;
+    fs.forEach(f=>f.classList.remove("cur"));
+    $("prog").hidden=true;$("track").hidden=true;$("nav2").hidden=true;err.textContent="";
+    $("end").hidden=false;
+  };
+  if(!FORM_KEY||$("hp").checked){finish(false);return}
+  next.disabled=true;next.textContent="Envoi en cours…";
+  const data={access_key:FORM_KEY,subject:"Nouvelle demande de devis : "+val("type"),from_name:"Site SIYA",botcheck:false};
+  rows.forEach(r=>data[r[0]]=r[1]);
+  data.email=$("email").value.trim();data.name=$("nom").value.trim();
+  fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data)})
+    .then(r=>r.json()).then(j=>{if(j.success)finish(true);else throw 0})
+    .catch(()=>{err.textContent="L'envoi n'a pas marché. Réessaie dans un instant, ou écris-moi directement.";next.disabled=false;show();err.textContent="L'envoi n'a pas marché. Réessaie dans un instant, ou écris-moi directement."});
+});
+prev.addEventListener("click",()=>{if(step>0){step--;show()}});
+$("form").addEventListener("submit",e=>e.preventDefault());
+document.querySelectorAll("[data-pick]").forEach(a=>a.addEventListener("click",()=>{const r=$(a.dataset.pick);if(r){r.checked=true;step=0;show()}}));
+document.querySelectorAll('input[name=type],input[name=budget],input[name=delai]').forEach(i=>i.addEventListener("change",()=>setTimeout(()=>{if(!check()&&step<fs.length-1){step++;show()}},300)));
+show();
+}
+</script>
+</body>
+</html>
