@@ -94,13 +94,24 @@ h1 .l>span{display:inline-block;transform:translateY(105%);animation:up 1s cubic
 /* about */
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(36px,6vw,90px);align-items:center}
 @media(max-width:880px){.about{grid-template-columns:1fr}}
-.collage{position:relative;aspect-ratio:1/1;max-width:560px;width:100%}
-.collage .me{position:absolute;inset:0 20% 12% 0;border-radius:26px;background:var(--blue);color:#fff;transform:rotate(-3deg);overflow:hidden;box-shadow:0 40px 80px -40px var(--blue)}
-.collage .mono{position:absolute;left:6%;bottom:-14%;font:900 clamp(260px,38vw,520px)/1 "Archivo",sans-serif;font-stretch:125%;color:rgba(255,255,255,.14)}
-.collage .mcap{position:absolute;left:28px;top:26px;font:900 clamp(26px,3vw,38px)/1 "Archivo",sans-serif;font-stretch:118%;text-transform:uppercase}
-.collage .mcap small{display:block;margin-top:10px;font:500 15px/1.3 "Inter",sans-serif;text-transform:none;opacity:.85}
-.collage .sm{position:absolute;right:0;bottom:0;width:44%;aspect-ratio:3/4;transform:rotate(5deg)}
-.about h2>span{display:block}
+.avail{position:relative;background:var(--ink);color:var(--ivory);border-radius:30px;padding:clamp(28px,4vw,44px);overflow:hidden;box-shadow:0 50px 90px -50px rgba(0,0,0,.6)}
+.avail::after{content:"";position:absolute;right:-90px;top:-90px;width:260px;height:260px;border-radius:50%;background:var(--blue);opacity:.9}
+.av-top{position:relative;z-index:1;display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);border-radius:999px;padding:8px 16px;font-weight:600;font-size:14.5px}
+.pulse{width:10px;height:10px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 0 rgba(61,220,132,.6);animation:pl 1.8s infinite}
+@keyframes pl{70%{box-shadow:0 0 0 12px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
+.av-big{position:relative;z-index:1;font:900 clamp(30px,3.6vw,48px)/.98 "Archivo",sans-serif;font-stretch:118%;text-transform:uppercase;margin:26px 0 30px;max-width:11ch}
+.av-list{list-style:none;margin:0 0 30px;padding:0;display:grid;gap:2px;border-radius:18px;overflow:hidden}
+.av-list li{display:flex;align-items:baseline;gap:14px;background:rgba(255,255,255,.06);padding:16px 18px}
+.av-list b{font:900 24px/1 "Archivo",sans-serif;font-stretch:115%;color:#8fa0ff;min-width:4.2em}
+.av-list span{color:#d9d3c8}
+.dark .av-btn,.avail .av-btn{background:var(--blue);border-color:var(--blue);color:#fff;width:100%}
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:30px}
+@media(max-width:520px){.skills{grid-template-columns:1fr}}
+.skills div{background:#fff;border:1px solid rgba(18,17,16,.08);border-radius:18px;padding:18px;transition:transform .3s,border-color .3s}
+.skills div:hover{transform:translateY(-4px);border-color:var(--blue)}
+.skills b{display:block;font:800 17px/1.1 "Archivo",sans-serif;font-stretch:112%;text-transform:uppercase;margin-bottom:6px}
+.skills span{font-size:14.5px;color:var(--mute)}
+.about h2{font-size:clamp(32px,4.4vw,62px)}
 .about p+p{margin-top:16px}
 .sig{margin-top:30px;display:flex;flex-wrap:wrap;gap:10px}
 .sig span{border:1.5px solid rgba(18,17,16,.18);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:500}
@@ -267,7 +278,7 @@ footer .logo{color:var(--ivory)}
 <nav>
   <a class="logo" href="#hero"><i></i>SIYA</a>
   <ul>
-    <li><a href="#apropos">À propos</a></li>
+    <li><a href="#studio">Compétences</a></li>
     <li><a href="#realisation">Réalisation</a></li>
     <li><a href="#offres">Offres</a></li>
     <li><a href="#methode">Méthode</a></li>
@@ -305,18 +316,30 @@ footer .logo{color:var(--ivory)}
 
 <div class="tick" aria-hidden="true"><div><span>Site vitrine</span><span>E-commerce</span><span>Application bientôt</span><span>Design sur mesure</span><span>Animations</span><span>Référencement</span><span>Site vitrine</span><span>E-commerce</span><span>Application bientôt</span><span>Design sur mesure</span><span>Animations</span><span>Référencement</span></div></div>
 
-<section id="apropos" class="band">
+<section id="studio" class="band">
   <div class="wrap about">
-    <div class="collage rv">
-      <div class="me"><span class="mono">Y</span><span class="mcap">Yassine<br><small>Design et développement</small></span></div>
-      <div class="ph sm"><img src="img/p1.webp" alt="Qamis noir porté, Escale Guangzhou"></div>
+    <div class="avail rv">
+      <div class="av-top"><span class="pulse"></span>Disponible maintenant</div>
+      <p class="av-big">Nouveaux projets acceptés</p>
+      <ul class="av-list">
+        <li><b>3 jours</b><span>pour un site vitrine</span></li>
+        <li><b>5 jours</b><span>pour une boutique en ligne</span></li>
+        <li><b>1 seul</b><span>interlocuteur, du début à la fin</span></li>
+      </ul>
+      <a class="btn av-btn" href="#devis">Réserver mon créneau <span class="ar">→</span></a>
     </div>
     <div class="rv">
-      <div class="kick">Qui suis-je</div>
-      <h2><span>Salut, moi</span><span>c'est <span class="hl">Yassine</span></span></h2>
-      <p class="lead" style="margin-top:26px">Je crée des sites qui ont une vraie personnalité. Pas des pages copiées-collées, mais des expériences qui racontent ton histoire et donnent envie d'acheter.</p>
-      <p class="lead">C'est moi qui ai conçu le site d'EMQAMIS, une marque lyonnaise qui fait voyager ses clients d'une ville à l'autre. Aujourd'hui, je mets ce savoir-faire au service de ta marque, et je t'accompagne à chaque étape, même si tu n'y connais rien.</p>
-      <div class="sig"><span>Un seul interlocuteur</span><span>Design et développement</span><span>Explications simples</span></div>
+      <div class="kick">Le studio</div>
+      <h2>Toutes les compétences, <span class="hl">un seul studio</span></h2>
+      <p class="lead" style="margin-top:26px">Design, développement, boutique en ligne : tout est fait au même endroit, sans intermédiaire. C'est ce qui permet d'aller vite sans rien sacrifier à la qualité, comme pour le site d'EMQAMIS.</p>
+      <div class="skills">
+        <div><b>Web design</b><span>Direction artistique, maquettes, identité visuelle</span></div>
+        <div><b>Développement</b><span>Sites rapides, codés sur mesure</span></div>
+        <div><b>E-commerce</b><span>Boutique, paiement, livraison, multi-devises</span></div>
+        <div><b>Animations</b><span>Parallax, effets au défilement, micro-interactions</span></div>
+        <div><b>Mobile</b><span>Parfait sur téléphone, tablette et ordinateur</span></div>
+        <div><b>Référencement</b><span>Les bases pour être trouvé sur Google</span></div>
+      </div>
     </div>
   </div>
 </section>
